@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+</head>
+<body>
+  <div id="status" style="text-align:center; margin-top:40px; font-family:sans-serif; color:#888; white-space:pre-line;">読み込み中...</div>
+  <script>
+    const statusEl = document.getElementById('status');
+    function log(msg) {
+      statusEl.textContent += '\n' + msg;
+    }
+
+    liff.init({ liffId: "2010812912-Qjd3A9zL" })
+      .then(() => {
+        if (!liff.isLoggedIn()) {
+          liff.login();
+          return;
+        }
+        return liff.getProfile();
+      })
+      .then((profile) => {
+        if (profile) {
+          const gasUrl = "https://script.google.com/macros/s/AKfycbxm0AsqaFDjv2sJ8ixj1F6AXkxDtI-klxlY90whK07vDc8-XHmJ5hTmjGxpe530g0dY/exec";
+          window.location.href = gasUrl + "?userId=" + encodeURIComponent(profile.userId);
+        }
+      })
+      .catch((err) => {
+        log('エラー: ' + JSON.stringify(err));
+      });
+  </script>
+</body>
+</html>
