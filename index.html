@@ -23,7 +23,7 @@
       })
       .then((profile) => {
         if (profile) {
-          const gasUrl = "https://script.google.com/macros/s/AKfycbxm0AsqaFDjv2sJ8ixj1F6AXkxDtI-klxlY90whK07vDc8-XHmJ5hTmjGxpe530g0dY/exec";
+          const gasUrl = "https://script.google.com/macros/s/AKfycbzpgsIsUzZlenpZs_XiHhwY1MJAnKmFetqplUPCJ3TFkeaHUsmZyySI31oiZngL2UqukA/exec";
           window.location.href = gasUrl + "?userId=" + encodeURIComponent(profile.userId);
         }
       })
